@@ -76,6 +76,9 @@
   .lede b { color: var(--red); }
 
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  /* Grid children default to min-width:auto, so a wide table inside one stretches the
+     whole page instead of scrolling in its own box. */
+  .cols > * { min-width: 0; }
   @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
 
   /* ---- portraits ---- */
@@ -137,6 +140,8 @@
   @media (max-width: 600px) {
     .sheet { padding: 18px 14px 48px; }
     .mgr, .career { display: none; }
+    .prize-grid .prize, .prize-grid .prize-label { white-space: normal; }
+    .prize-grid .prize { flex-wrap: wrap; min-width: 96px; }
     th, td { padding-left: 5px; padding-right: 5px; }
     summary { padding: 6px 0; }
   }
@@ -1832,14 +1837,14 @@
     <div class="fig-title" style="margin-top:18px">Injury news in the press</div><ul class="news-list rumours">
     <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxPR0xkZEJHWkFBQmhQYW44Q2NuYmdvc0luSTZYdWIydWlKNmwxSGxlSFY1cExfWjFCNmxiT1NtY3JRajA5bTFiYzFuXzZBMVF4bDJXcDZoR1BaLUZ3NU85VHg0Rm94NUlrUEpvam5ZVmFBLTRaTFFkYTRjS18ydjh3ZWxGUnVPMGYwVnpOTkpCemhHX1A5QlU0QzNVZ0ZaMHVDa3JGVHRzRXo4V2lFT1BBQ0N3ZUtUVVFtcXBNZ2wxdGJWeGZYdEdIUHkzS0o1UlVrZ3Y1SEgyN21lMk1uQWVsWTF1djROQW8zcW1VcHdn?oc=5">David Raya injury: Arsenal goalkeeper avoids surgery and blow is not as bad as first feared, says Mikel Arteta</a></div>
       <div class="hl-meta">Sky Sports · 23 Nov 2026</div></li>
-    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOMFVJd1I3U2NoQ2ZDQlpQYV82dHQzUTQ3U2NnTTVFenZoaFNmWG1hcUxYQU0wbXV5Smx0OU1wanQ1b1VxSS1IRVhQTnIwV1E2d29FVE5wLXBoLXN4a3Zxdl9adW92bmIyeGRmNmpfdmVqVDhUR3lxbkpEYUp5U2hKUExOWHU?oc=5">Alonso's injury update on Caicedo</a></div>
-      <div class="hl-meta">Premier League · 22 Nov 2026</div></li>
+    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmJSR2pvb2c5YVBMWGJwc0VNb2M0eFozTHhKQ3NZeDlSZlA1T3hWM2pmcnVLUkNfZlZuRlM0cEJSeUFGUzduSmFheFdOdXpZV0NLY28zNEhEeFBET2d5dkUyaUI3bDhXRHh0MmR6R0hZcHhhSnhyZDh5M3ZtWHpzODRJRVhKdWk0QXNsbk12NFk5WjVDTlk5MGZaWF9kREpT?oc=5">David Raya to be assessed after leaving Arsenal's draw at Newcastle with injury</a></div>
+      <div class="hl-meta">ESPN · 21 Nov 2026</div></li>
     <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQeHlQZzFvUGlFbXZWSkRnNV9ub3JqUTF2NkZRV0hta2VfWDctd2lWblJSd0NCOVBoaV9uWU8xal9ibjRIRGcwTnVORExxdWtvUnNGYWxjSkVtZ0hMbjRCbHJYdGJXd0ZRRzVwUk9KMVBlZ243VVA0akVCcDdrYi1HS2JRSQ?oc=5">What to do with injured Raya in Fantasy?</a></div>
       <div class="hl-meta">Premier League · 24 Nov 2026</div></li>
-    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxOam5uTFpwNzFFV2FXOF9USVVaZTh0YTBCOXVjUTRFa21CdURLVXVnSzNLOHIwVXZYdmZwOHFpbkFuLTdZOHpXOEJfWDVKUnVRZl9NODVwa2wxNzF5UDl6MlBzQXAxZW5PRHZKZ3RiRGl2UEo5VXlfZkdnbzY1Mm5rakxQdFNiaHBGQkRvYkphbTlxUXBEQzZNUXcyQ3J6dw?oc=5">‘I wanted to quit football’: Chelsea’s €82.5m defender told his agents he was done after two injuries under Maresca</a></div>
-      <div class="hl-meta">Premier League News Now · 24 Nov 2026</div></li>
-    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxOckNkV29tMVNRVXBiXzBzSWNKWGtvcXF1RUJYUUowbk1iOUpSWUNWWHFOOTl6RU9ITTRSMnZkY1czdHpyaEdLbkV0MjlTdmJ1TkRPLTB2cEN6UEswLXB5XzQ3UXZhTDJyVGwtLVpGanhzUkVKOEVmNjFzUEJ4V1ZURkpqRGNqZVBmcnRCSmNBc2d6OFNfWUVwMnVFbGo4N05EeTk4bnFXc29aTHUyRmVpa1F0eW9HQ2RxR0xiWHNNdVExMnJFakE0azNzaG44QUZKQXREUkhvVWloZ3pjeTVGcGx2TXhsWUJ0?oc=5">Man Utd XI vs Liverpool: Predicted lineup and confirmed team news</a></div>
-      <div class="hl-meta">London Evening Standard · 22 Nov 2026</div></li></ul>
+    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOMFVJd1I3U2NoQ2ZDQlpQYV82dHQzUTQ3U2NnTTVFenZoaFNmWG1hcUxYQU0wbXV5Smx0OU1wanQ1b1VxSS1IRVhQTnIwV1E2d29FVE5wLXBoLXN4a3Zxdl9adW92bmIyeGRmNmpfdmVqVDhUR3lxbkpEYUp5U2hKUExOWHU?oc=5">Alonso's injury update on Caicedo</a></div>
+      <div class="hl-meta">Premier League · 22 Nov 2026</div></li>
+    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSjEyd3JNeFZOblFjdXkyckplQjE4N2o0NDBBRkJWcHNtY2Q4NVEzeGUxTjhfakxzMU0xVDZ5QkgtTHZFSC0wbFhZSnB3Qm92TlNacFFqSkVlUDR2LVNpMTRrYlBUbFpCb1RUcG96SDY5bml1M0REVlJaUm85dzdGYzdBMG9jNDN2OE9NZTJzQWRJX054bWJHQkZ3Q0ZLMUp3elo5Mnh5amhKVmQwWGZReVA5WjFfTXNYUUkySGE2T2Q4MGdZcWNXYTF5WERDcXpTQlVqaGdtbGJvRm5vOE0wRlV5WFhqTzNfN2U0?oc=5">Tottenham XI vs Ipswich: Starting lineup and confirmed team news</a></div>
+      <div class="hl-meta">London Evening Standard · 21 Nov 2026</div></li></ul>
   </div>
 
   <div class="section">
@@ -1848,14 +1853,14 @@
     <ul class="news-list rumours">
     <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPcXotbXdLZ2JUU2N3TnFCM3AxdkZLTlZBRmZtS1pvTWxub25lYmdDcDVzZkJ4Tnc3R3RWMlgxdUpRU05kb19HNll4T1Q4NnM5ZEQxcGFPMFZSNXJ2Y21YWWE5VDFWRWdoRjZZWVhOSFZWWXZXam1KaG43bE5ZX2VJamE3T3htaHRDejRkdQ?oc=5">What we learned from Saturday's matches</a></div>
       <div class="hl-meta">Premier League · 21 Nov 2026</div></li>
-    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQcTh5QWtyb253WEJCT05YMFJfTjVWUVpkaHpqSklRWG9QRXZJZkUwSUZKTjdMUGxxaG9yYlNXY2xveVN0ZmNWbk9RUTEtT0FpVjdxUUMtS1ZKLWZQeHhXbjU4RUpFcFl2cXIxRUY2VjBMenFNQmEtQXpHbEpwMGs1NVk0X0RvLU1VRXJRNw?oc=5">Five KEY lessons from Sunday's matches</a></div>
+    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOS3VnUDdjRW0zVVF4REFyMm5TT080b0hBQjl5S2g3YkctaXpPQmVSZFBiT2M4NVBCUnQxRlZGOE9aR3dibFo2cWU1NS1oN2otSW1XMVdvam14Q3ZVcGh3TmJOeHNORWRQTjYwOGkyVWtBRXp0WUFpcFlQRXk0Q2dNYUZsQ29nZl82bTVr?oc=5">Five KEY lessons from Sunday's matches</a></div>
       <div class="hl-meta">Premier League · 22 Nov 2026</div></li>
     <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPYzRnRjhqd2VDNkQtS1VzY0QyNURYQ0FlOTctaVFjeUtfSFJadi1iQUNxVFR1U2VKNjVjSGR6NFRyLUZQVFU5UlptR2hYdzNBeTFkN1RNY1JvemdkYnIxOE45M1JJYWRRSW95cTFHaEtRbWxhV3FWUTRNUVRqRFhxb0laNEQwc2FkaER2dGxvSGlsZ0U?oc=5">Arteta provides injury update on David Raya</a></div>
       <div class="hl-meta">Premier League · 22 Nov 2026</div></li>
+    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBpam9CVFBhMGhmdEpIR0JYUkVQUDlERFBNaXVJOGIwZFA5T3NQd2lfQnJvdXZuX0U2OWlKZFlpNThER3ZEcnM4RF82bGZPSVRYaUpZNUs2UVZwTDMtZy1oYjhwSDVfeGphZ1JndQ?oc=5">Sweden</a></div>
+      <div class="hl-meta">Fantasy Premier League · 23 Nov 2026</div></li>
     <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBxSm9YQW51ZlY5cmJUYXJ4RVBSNFpqZkFvMFYyZ1hDSW44QXE1UVE2d3NFdEZmeFVUbEUtZXRybUJ4ODl3U1Z3WHV1ZDdZdTVabUlsUk41cmppNWM?oc=5">Premier League</a></div>
-      <div class="hl-meta">Premier League · 24 Nov 2026</div></li>
-    <li><div class="rm"><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1BOEY3czRvTUtTUDhnclRKSXF1NXM2UGtINC16OGRfTTlaZU9kaHBZUVR2ejQ0SllXTzdpMXB4WTlDbmdnQXppMkZwVEFjeVFuN3k0eFI2b0FzVlZtTU9fa2hLLVRGNUdlZjVqcA?oc=5">South Africa</a></div>
-      <div class="hl-meta">Fantasy Premier League · 22 Nov 2026</div></li></ul>
+      <div class="hl-meta">Premier League · 24 Nov 2026</div></li></ul>
   </div>
 
   <!-- ============ RUMOUR MILL ============ -->
